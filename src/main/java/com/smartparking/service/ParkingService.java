@@ -35,7 +35,7 @@ public class ParkingService implements ParkingOperations, RecordStore<ParkingRec
   long hours=(long)Math.ceil(minutes/60.0);
   double rate=switch(VehicleType.valueOf(record.getVehicleType())){case TWO_WHEELER->20;case FOUR_WHEELER->40;case HEAVY->80;};
   double fee=hours*rate;
-  ParkingSlot slot=slots.findBySlotNumberAndFloorNumber(record.getSlotNumber(),record.getFloorNumber())
+  ParkingSlot slot=slots.findFirstBySlotNumberAndFloorNumberOrderByIdAsc(record.getSlotNumber(),record.getFloorNumber())
     .orElseThrow(()->new InvalidSlotException("Allocated slot no longer exists."));
   slot.setStatus(SlotStatus.AVAILABLE); slots.save(slot); record.close(exit,fee); return records.save(record);
  }
