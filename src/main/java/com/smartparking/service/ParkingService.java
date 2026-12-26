@@ -14,6 +14,9 @@ public class ParkingService implements ParkingOperations, RecordStore<ParkingRec
  case TWO_WHEELER->new TwoWheeler(reg,owner); case FOUR_WHEELER->new FourWheeler(reg,owner); case HEAVY->new HeavyVehicle(reg,owner);};}
  @Override @Transactional
  public synchronized ParkingRecord checkIn(String registration,String owner,VehicleType type){
+  if(registration==null || registration.isBlank()) throw new IllegalArgumentException("Enter a vehicle registration number.");
+  if(owner==null || owner.isBlank()) throw new IllegalArgumentException("Enter the vehicle owner name.");
+  if(type==null) throw new IllegalArgumentException("Choose a vehicle category.");
   String reg=registration.trim().toUpperCase(Locale.ROOT);
   if(records.findFirstByRegistrationNumberAndActiveTrue(reg).isPresent()) throw new IllegalArgumentException("This vehicle is already parked.");
   List<ParkingSlot> available=slots.findByCategoryAndStatusOrderByFloorNumberAscSlotNumberAsc(category(type),SlotStatus.AVAILABLE);
@@ -25,6 +28,7 @@ public class ParkingService implements ParkingOperations, RecordStore<ParkingRec
  }
  @Override @Transactional
  public synchronized ParkingRecord checkOut(String registration){
+  if(registration==null || registration.isBlank()) throw new IllegalArgumentException("Enter a vehicle registration number.");
   String reg=registration.trim().toUpperCase(Locale.ROOT);
   ParkingRecord record=records.findFirstByRegistrationNumberAndActiveTrue(reg).orElseThrow(()->new IllegalArgumentException("No active parking ticket found for this registration number."));
   LocalDateTime exit=LocalDateTime.now(); long minutes=Math.max(1,Duration.between(record.getEntryTime(),exit).toMinutes());
