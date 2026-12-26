@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: smart-parking-management-system
+    runtime: docker
+    plan: free
+    healthCheckPath: /
