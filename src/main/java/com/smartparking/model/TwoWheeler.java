@@ -1,5 +1,6 @@
 package com.smartparking.model;
 import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
 @Entity @DiscriminatorValue("TWO_WHEELER")
 public class TwoWheeler extends Vehicle {
  protected TwoWheeler() {}
