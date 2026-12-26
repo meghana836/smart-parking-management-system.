@@ -33,6 +33,7 @@ public class ParkingController {
         }
 
         model.addAttribute("slots", slotList);
+        model.addAttribute("totalSlots", slotList.size());
         model.addAttribute("history", historyList);
         model.addAttribute("available", slotList.stream()
                 .filter(slot -> slot.getStatus() == SlotStatus.AVAILABLE).count());
